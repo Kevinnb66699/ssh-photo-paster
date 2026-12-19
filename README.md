@@ -31,7 +31,7 @@
 
 ```sh
 npm test
-npx @vscode/vsce@3.6.2 package --no-dependencies
+npx @vscode/vsce@3.6.2 package --no-dependencies --no-gitHubIssueLinking
 ```
 
 ## 许可证
