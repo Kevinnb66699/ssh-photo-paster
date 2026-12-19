@@ -1,0 +1,28 @@
+{
+  "name": "ssh-photo-paster",
+  "displayName": "SSH Photo Paster",
+  "description": "Paste Mac screenshots and Finder files into Claude Code or Codex in Remote SSH terminals.",
+  "publisher": "fanke",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kevinnb66699/ssh-photo-paster.git"
+  },
+  "engines": { "vscode": "^1.93.0" },
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "contributes": {
+    "commands": [{
+      "command": "sshPhotoPaster.paste",
+      "title": "SSH Photo Paster: 粘贴图片、文件或文字",
+      "enablement": "isMac && remoteName == ssh-remote && terminalIsOpen"
+    }],
+    "keybindings": [{
+      "command": "sshPhotoPaster.paste",
+      "key": "cmd+v",
+      "when": "isMac && remoteName == ssh-remote && terminalFocus"
+    }]
+  }
+}
