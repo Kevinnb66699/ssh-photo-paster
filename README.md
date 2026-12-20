@@ -13,9 +13,16 @@
 - 按 ⌃⇧⌘4 截图到剪贴板，或在 Finder 选中一个或多个普通文件按 ⌘C。
 - 在 CLI 输入框按 ⌘V。等附件标记或远端路径出现后，继续输入问题，自己按回车发送。
 - 文字仍由终端原生粘贴。复制路径文字只会粘贴文字。图片文件保留原格式，剪贴板位图以 PNG 上传。
-- 如果 ⌘V 被其他插件占用，可以在命令面板中运行 **SSH Photo Paster: 粘贴图片、文件或文字**，再到键盘快捷方式里检查冲突。
 
 在 Cursor 连接 Linux 的测试中，Claude Code 2.1.353 将截图和 PNG 文件显示为 `[Image #1]`、`[Image #2]`，Codex CLI 0.178.0 在输入框显示远端路径。具体显示方式取决于 CLI。暂不支持文件夹或符号链接。
+
+## 文字能粘贴，截图没反应
+
+先按 **⇧⌘P**，运行 **SSH Photo Paster: 粘贴图片、文件或文字**。如果这样能上传，检查终端里的 ⌘V 是否被其他快捷键占用。
+
+从 v1.0.1 开始，扩展默认让编辑器优先处理粘贴快捷键，不会改写你的设置。如果你自定义过 `terminal.integrated.commandsToSkipShell`，请在已有数组中追加 `"sshPhotoPaster.paste"`，保留其他条目。已添加过的用户无需重复操作。
+
+如果开启了 `terminal.integrated.sendKeybindingsToShell`，它可能会覆盖上述规则。详见 [VS Code 终端快捷键说明](https://code.visualstudio.com/docs/terminal/advanced#_keyboard-shortcuts-and-the-shell)。
 
 ## 范围与存储
 

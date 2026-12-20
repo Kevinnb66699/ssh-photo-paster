@@ -6,6 +6,14 @@ const { destination, safeName } = require('../transfer')
 
 const remote = id => ({ scheme: 'vscode-remote', authority: 'ssh-remote+' + id })
 
+test('Cmd+V in Remote SSH terminals skips the shell by default', () => {
+    const { keybindings, configurationDefaults } = require('../package.json').contributes
+    const binding = keybindings.find(b => b.command === 'sshPhotoPaster.paste')
+    assert.equal(binding.key, 'cmd+v')
+    assert.equal(binding.when, 'isMac && remoteName == ssh-remote && terminalFocus')
+    assert.deepEqual(configurationDefaults?.['terminal.integrated.commandsToSkipShell'], [binding.command])
+})
+
 test('SSH alias and encoded host descriptor', () => {
     assert.deepEqual(destination(remote('dev-box')), ['--', 'dev-box'])
     const id = Buffer.from(JSON.stringify({ hostName: 'example.org', user: 'dev', port: 2200 })).toString('hex')
